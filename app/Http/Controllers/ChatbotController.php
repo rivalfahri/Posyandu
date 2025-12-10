@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use OpenAI;
+use GuzzleHttp\Client;
 
 class ChatBotController extends Controller
 {
@@ -12,26 +12,30 @@ class ChatBotController extends Controller
         \Log::error("CHATBOT REQUEST MASUK");
 
         try {
-            $client = OpenAI::client(env('OPENAI_API_KEY'));
+            $client = new Client();
 
-            // API terbaru → tidak boleh lagi pakai chat()->create
-            $response = $client->responses()->create([
-                'model' => 'gpt-4o-mini',
-                'input' => $request->message
+            $response = $client->post('https://api.groq.com/openai/v1/chat/completions', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . env('GROQ_API_KEY'),
+                    'Content-Type'  => 'application/json',
+                ],
+                'json' => [
+                    'model' => 'llama-3.3-70b-versatile',
+                    'messages' => [
+                        ['role' => 'user', 'content' => $request->message]
+                    ]
+                ]
             ]);
 
-            // Cara membaca output baru
-            $reply = $response->output[0]->content[0]->text ?? 'Tidak ada respon';
+            $data = json_decode($response->getBody(), true);
 
             return response()->json([
-                'reply' => $reply
+                'reply' => $data['choices'][0]['message']['content']
             ]);
 
         } catch (\Exception $e) {
             \Log::error("CHATBOT ERROR: " . $e->getMessage());
-            return response()->json([
-                'reply' => 'Error: ' . $e->getMessage()
-            ], 500);
+            return response()->json(['reply' => 'Error: '.$e->getMessage()], 500);
         }
     }
 }

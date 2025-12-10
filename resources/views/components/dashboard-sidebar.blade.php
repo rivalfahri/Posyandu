@@ -107,12 +107,13 @@
                 </a>
             </li>
 
-              <li class="nav-item">
-            <a href="#" class="nav-link" data-toggle="modal" data-target="#chatBotModal">
-                <i class="fas fa-robot"></i> Chat Bot
-                 </a>
-                </li>
-
+                 <div class="my-2 px-3 hide-sidebar-mini">
+             <button type="button" 
+                 class="btn btn-primary btn-lg btn-block btn-icon-split"
+              data-toggle="modal" data-target="#chatBotModal">
+              <i class="fas fa-robot"></i> Asisten AI
+              </button>
+                </div>
 
             @if (auth()->check() && auth()->user()->role !== 'family_parent')
                 @if ($isAdminOrOfficerOrVillageHead)

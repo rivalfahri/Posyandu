@@ -33,6 +33,26 @@
             overflow-y: auto;
             box-sizing: border-box;
         }
+
+        .chat-bubble {
+         display: inline-block;
+         max-width: 70%;         /* 🙌 batasi lebar bubble */
+         white-space: normal;    /* biar teks turun ke bawah */
+        word-wrap: break-word;
+        padding: 8px 12px;
+        border-radius: 12px;
+        }
+
+.chat-user {
+    background: #007bff;
+    color: white;
+}
+
+.chat-ai {
+    background: #e0e0e0;
+    color: #333;
+}
+
     </style>
 
     @stack('styles')
@@ -262,10 +282,11 @@
 
         // Tampilkan pesan user
         chatBox.innerHTML += `
-            <div class="text-right mb-2">
-                <span class="badge badge-primary p-2">${message}</span>
-            </div>
-        `;
+    <div class="text-right mb-2">
+        <div class="chat-bubble chat-user">${message}</div>
+    </div>
+`;
+
 
         input.value = ""; // kosongkan input
         chatBox.scrollTop = chatBox.scrollHeight;
@@ -279,11 +300,12 @@
                 _token: "{{ csrf_token() }}"
             },
             success: function(response) {
-                chatBox.innerHTML += `
-                    <div class="text-left mb-2">
-                        <span class="badge badge-secondary p-2">${response.reply}</span>
-                    </div>
+               chatBox.innerHTML += `
+             <div class="text-left mb-2">
+            <div class="chat-bubble chat-ai">${response.reply}</div>
+             </div>
                 `;
+
                 chatBox.scrollTop = chatBox.scrollHeight;
             },
             error: function() {
