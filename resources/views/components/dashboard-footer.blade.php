@@ -3,6 +3,6 @@
         &copy; {{ date('Y') }} E-POSYANDU
     </div>
     <div class="footer-right">
-        Dibuat oleh <a href="#">Developers</a>
+        Dibuat oleh <a href="#">Kelompok 6</a>
     </div>
 </footer>

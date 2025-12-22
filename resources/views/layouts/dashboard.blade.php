@@ -36,8 +36,8 @@
 
         .chat-bubble {
          display: inline-block;
-         max-width: 70%;         /* 🙌 batasi lebar bubble */
-         white-space: normal;    /* biar teks turun ke bawah */
+         max-width: 70%;         
+         white-space: normal;    
         word-wrap: break-word;
         padding: 8px 12px;
         border-radius: 12px;
